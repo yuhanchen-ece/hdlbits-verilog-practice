@@ -1,6 +1,8 @@
 # HDLBits Verilog Practice
 
-These are my solutions to exercises from [HDLBits](https://hdlbits.01xz.net/).
+I started learning digital logic in 9th grade through [NandGame](https://nandgame.com/), where I built circuits starting with NAND gates and worked my way up to a counter.
+
+I then started using [HDLBits](https://hdlbits.01xz.net/) to learn how to describe digital circuits in Verilog. This repository contains my solutions to the exercises I worked on.
 
 ## Topics Covered
 
