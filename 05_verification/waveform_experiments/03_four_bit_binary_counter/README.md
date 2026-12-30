@@ -37,12 +37,8 @@ The goal of this experiment was to simulate a four-bit binary counter. The count
 
 ## Observations
 
-- The counter changed only at rising clock edges.
-- When reset was low, the counter increased by one each clock cycle.
-- The synchronous reset did not change `q` until a rising clock edge.
-- A four-bit counter represents values from `0` to `15`.
-- After reaching hexadecimal `F`, the counter returned to `0`.
+At 65 ns, `q` went from `5` to `0` because reset was high. At 225 ns, `q` went from `F` to `0` even though reset was low.
 
 ## What I Learned
 
-I learned how a binary counter stores and updates a value on each clock cycle. I also learned that a four-bit counter automatically returns to `0` after reaching `15` because it cannot store a larger value. This experiment helped me practice writing a testbench, testing a reset in the middle of a simulation, and checking counter overflow in GTKWave.
+I didn't need to add a condition to reset the counter when it reached `15`. Adding 1 to `1111` gives `10000`, but since `q` only has four bits, it stores `0000`.

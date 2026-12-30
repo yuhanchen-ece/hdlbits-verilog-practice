@@ -41,12 +41,8 @@ The goal of this experiment was to simulate a 32-bit edge capture register. The 
 
 ## Observations
 
-- The circuit only checked the input at rising clock edges.
-- A bit was captured when its previous value was `1` and its current value was `0`.
-- Captured output bits stayed at `1` even when there were no new falling edges.
-- Falling edges from different clock cycles accumulated in `out`.
-- Reset only cleared the output at a rising clock edge.
+At 95 ns and 115 ns, `in` had the same value of `0000000F`, but `out` was different. At 95 ns, `out` was `000000F0`, and at 115 ns, it was `0000F0F0`.
 
 ## What I Learned
 
-I learned how a register can remember whether an event happened in an earlier clock cycle. The circuit stores the previous input in `last` and compares it with the current input to find falling edges. I also learned why the output uses its previous value so that captured bits remain set until reset.
+I used `last` to store the previous input and `~in & last` to detect falling edges. At 115 ns, `~in & last` was `0000F000`. By using `out | (~in & last)`, I kept the bits that were already captured at 95 ns.
